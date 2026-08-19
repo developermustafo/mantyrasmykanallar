@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manty Standoff 2 - Rasmiy Havolalar</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+
+    <main class="container">
+        <!-- Sarlavha -->
+        <div class="header">
+            <div class="title-group">
+                <span class="yellow-dot"></span>
+                <h1 class="title">Manty Standoff 2 - Rasmiy Havolalar</h1>
+            </div>
+            <span class="badge-count">{{ links|length }} ta rasmiy manzil</span>
+        </div>
+
+        <!-- Kartochkalar ro'yxati -->
+        <div class="cards-list">
+            {% for link in links %}
+            <div class="card" id="card-{{ link.id }}">
+                <div class="card-left">
+                    <div class="icon-box {{ link.id }}">
+                        <i class="fa-brands {{ link.icon }}"></i>
+                    </div>
+                    <div class="card-info">
+                        <div class="title-row">
+                            <span class="link-title">{{ link.title }}</span>
+                            <span class="emoji">{{ link.emoji }}</span>
+                            <span class="pill-badge">{{ link.badge }}</span>
+                        </div>
+                        <p class="description">{{ link.desc }}</p>
+                        <div class="url-row">
+                            <a href="{{ link.url }}" target="_blank" class="url-link">{{ link.display_url }}</a>
+                            <span class="dot-separator">•</span>
+                            <span class="stats">{{ link.stats }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <button class="btn-icon" onclick="copyLink('{{ link.url }}', '{{ link.title }}')" title="Nusxalash">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="btn-action {{ link.btn_color }}">
+                        <span>O'tish / Obuna</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
